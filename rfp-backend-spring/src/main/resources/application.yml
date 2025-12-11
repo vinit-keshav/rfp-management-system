@@ -1,0 +1,44 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+spring:
+  datasource:
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3307/rfpdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${MYSQL_USER}
+    password: ${MYSQL_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+  mail:
+    host: ${EMAIL_SMTP_HOST}
+    port: ${EMAIL_SMTP_PORT}
+    username: ${EMAIL_USER}
+    password: ${EMAIL_PASS}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+app:
+  imap:
+    host: ${EMAIL_IMAP_HOST}
+    port: ${EMAIL_IMAP_PORT}
+    user: ${EMAIL_USER}
+    pass: ${EMAIL_PASS}
+    tlsInsecure: ${EMAIL_IMAP_TLS_INSECURE:true}
+
+  ai:
+    provider: ${AI_PROVIDER:heuristic}
+    openai:
+      apiKey: ${OPENAI_API_KEY}
+      model: ${OPENAI_MODEL}
